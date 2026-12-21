@@ -53,14 +53,14 @@ import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.LinkBrowser;
 
 /**
- * Interactive RuneLite sidebar panel for OSRS Voice Translator (Developer: CK8).
+ * Interactive RuneLite sidebar panel for Voice Helper (Developer: CK8).
  * Visually consistent with Ironman Helper: dark RuneLite card hierarchy, #00C8D7 cyan accent,
  * #FFDC64 gold emphasis, 7-flag language bar, square header icon buttons, 5 navigation tabs
  * (Voice, Dialogues, Characters, Settings, About), and FixedWidthPanel scroll safety.
  */
 public class VoiceTranslatorPanel extends PluginPanel
 {
-	public static final String PLUGIN_NAME = "OSRS Voice Translator";
+	public static final String PLUGIN_NAME = "Voice Helper";
 	public static final String DEVELOPER_NAME = "CK8";
 	public static final String PLUGIN_VERSION = "v1.0.0";
 	public static final String DISCORD_INVITE_URL = "https://discord.gg/j4MP3QSa8v";
@@ -510,7 +510,7 @@ public class VoiceTranslatorPanel extends PluginPanel
 
 		JPanel titleRow = new JPanel(new BorderLayout(4, 0));
 		titleRow.setBackground(COLOR_CARD_BG);
-		JLabel title = new JLabel("Voice Translator");
+		JLabel title = new JLabel(PLUGIN_NAME);
 		title.setToolTipText(PLUGIN_NAME);
 		title.setFont(FontManager.getRunescapeBoldFont());
 		title.setForeground(COLOR_ACCENT);

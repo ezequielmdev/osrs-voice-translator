@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    OSRS Voice Translator — Local Windows OS Voice Bridge (Free / Offline)
+    Voice Helper — Local Windows OS Voice Bridge (Free / Offline)
     Developer: CK8
 
 .DESCRIPTION
@@ -66,7 +66,7 @@ $listener.Prefixes.Add($prefix)
 $listener.Start()
 
 Write-Host "===================================================================" -ForegroundColor Cyan
-Write-Host "  OSRS Voice Translator - Local Windows Voice Bridge (by CK8)" -ForegroundColor Cyan
+Write-Host "  Voice Helper - Local Windows Voice Bridge (by CK8)" -ForegroundColor Cyan
 Write-Host "  Listening on: $prefix (Loopback only - 100% local & offline)" -ForegroundColor Green
 Write-Host "  Engine: $engineName | Voices Available: $voiceCount" -ForegroundColor Yellow
 if ($useOneCore) {

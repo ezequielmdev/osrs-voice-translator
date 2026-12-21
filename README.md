@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="OSRS Voice Translator Logo" width="220" />
+  <img src="docs/images/logo.png" alt="Voice Helper Logo" width="220" />
 </p>
 
-<h1 align="center">OSRS Voice Translator</h1>
+<h1 align="center">Voice Helper</h1>
 
 <p align="center">
   <strong>Your adventure. Your language. Your voice.</strong><br/>
   Developer: <strong>CK8</strong> • RuneLite Plugin (Old School RuneScape) — Windows, Linux &amp; macOS
 </p>
 
-OSRS Voice Translator transforms Old School RuneScape into a multilingual RPG experience with **automatic real-time dialogue translation**, **in-game original parchment translation & optional subtitles**, and **character-aware voice dubbing** across **7 languages** — with zero monthly fees required and full RuneLite Plugin Hub compliance.
+Voice Helper transforms Old School RuneScape into a multilingual RPG experience with **automatic real-time dialogue translation**, **in-game original parchment translation & optional subtitles**, and **character-aware voice dubbing** across **7 languages** — with zero monthly fees required and full RuneLite Plugin Hub compliance.
 
 ---
 

@@ -1,4 +1,4 @@
-name: Build & Test OSRS Voice Translator
+name: Build & Test Voice Helper
 
 on:
   push:

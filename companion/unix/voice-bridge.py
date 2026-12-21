@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OSRS Voice Translator — Cross-Platform Local Voice Bridge (macOS / Linux)
+Voice Helper — Cross-Platform Local Voice Bridge (macOS / Linux)
 Developer: CK8
 
 Zero-dependency Python 3 loopback HTTP server (127.0.0.1:5055) that bridges
@@ -126,11 +126,11 @@ class VoiceBridgeHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="OSRS Voice Translator Local Voice Bridge (CK8)")
+    parser = argparse.ArgumentParser(description="Voice Helper Local Voice Bridge (CK8)")
     parser.add_argument("--port", type=int, default=5055)
     args = parser.parse_args()
     engine = detect_engine()
-    print(f"OSRS Voice Translator Local Bridge (CK8) | http://127.0.0.1:{args.port}/ | engine={engine}")
+    print(f"Voice Helper Local Bridge (CK8) | http://127.0.0.1:{args.port}/ | engine={engine}")
     server = HTTPServer(("127.0.0.1", args.port), VoiceBridgeHandler)
     try:
         server.serve_forever()

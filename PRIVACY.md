@@ -1,11 +1,11 @@
-# Privacy Policy — OSRS Voice Translator
+# Privacy Policy — Voice Helper
 
 **Developer:** CK8  
 **Last Updated:** December 21, 2026
 
 ## 1. Core Privacy Principle
 
-**OSRS Voice Translator** is strictly an accessibility, translation, and audio dubbing tool for in-game OSRS story, quest, and NPC text. By design, personal conversations and account secrets are **never** collected, logged, or transmitted.
+**Voice Helper** is strictly an accessibility, translation, and audio dubbing tool for in-game OSRS story, quest, and NPC text. By design, personal conversations and account secrets are **never** collected, logged, or transmitted.
 
 ## 2. Data Strictly Excluded
 

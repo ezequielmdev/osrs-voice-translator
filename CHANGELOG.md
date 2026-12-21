@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **OSRS Voice Translator** (Developer: **CK8**) are documented in this file.
+All notable changes to **Voice Helper** (Developer: **CK8**) are documented in this file.
 
 ## [1.0.0] - 2026-12-21
 

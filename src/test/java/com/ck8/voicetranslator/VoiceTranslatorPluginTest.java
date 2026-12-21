@@ -4,7 +4,7 @@ import net.runelite.client.RuneLite;
 import net.runelite.client.externalplugins.ExternalPluginManager;
 
 /**
- * Official RuneLite developer launcher entrypoint for OSRS Voice Translator.
+ * Official RuneLite developer launcher entrypoint for Voice Helper.
  * Authenticate manually with CK8 (or any Jagex Account) via RuneLite's official built-in
  * Jagex Auth sidebar panel — zero credentials stored, zero launcher tampering.
  */

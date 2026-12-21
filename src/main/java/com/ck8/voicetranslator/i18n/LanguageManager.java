@@ -51,7 +51,7 @@ public class LanguageManager
 		);
 
 		Map<String, String> en = new HashMap<>();
-		en.put("app.title", "OSRS Voice Translator");
+		en.put("app.title", "Voice Helper");
 		en.put("app.slogan", "Your adventure. Your language. Your voice.");
 		en.put("header.account", "Account: ");
 		en.put("header.not_logged_in", "Not logged in");
@@ -138,7 +138,7 @@ public class LanguageManager
 		STRINGS.put(SupportedLanguage.EN, en);
 
 		Map<String, String> es = new HashMap<>();
-		es.put("app.title", "OSRS Voice Translator");
+		es.put("app.title", "Voice Helper");
 		es.put("app.slogan", "Tu aventura. Tu idioma. Tu voz.");
 		es.put("header.account", "Cuenta: ");
 		es.put("header.not_logged_in", "Sin conexión");
@@ -225,7 +225,7 @@ public class LanguageManager
 		STRINGS.put(SupportedLanguage.ES, es);
 
 		Map<String, String> pt = new HashMap<>();
-		pt.put("app.title", "OSRS Voice Translator");
+		pt.put("app.title", "Voice Helper");
 		pt.put("app.slogan", "Sua aventura. Seu idioma. Sua voz.");
 		pt.put("header.account", "Conta: ");
 		pt.put("header.not_logged_in", "Desconectado");
@@ -312,7 +312,7 @@ public class LanguageManager
 		STRINGS.put(SupportedLanguage.PT_BR, pt);
 
 		Map<String, String> de = new HashMap<>();
-		de.put("app.title", "OSRS Voice Translator");
+		de.put("app.title", "Voice Helper");
 		de.put("app.slogan", "Dein Abenteuer. Deine Sprache. Deine Stimme.");
 		de.put("header.account", "Account: ");
 		de.put("header.not_logged_in", "Nicht eingeloggt");
@@ -399,7 +399,7 @@ public class LanguageManager
 		STRINGS.put(SupportedLanguage.DE, de);
 
 		Map<String, String> fr = new HashMap<>();
-		fr.put("app.title", "OSRS Voice Translator");
+		fr.put("app.title", "Voice Helper");
 		fr.put("app.slogan", "Votre aventure. Votre langue. Votre voix.");
 		fr.put("header.account", "Compte : ");
 		fr.put("header.not_logged_in", "Déconnecté");
@@ -486,7 +486,7 @@ public class LanguageManager
 		STRINGS.put(SupportedLanguage.FR, fr);
 
 		Map<String, String> nl = new HashMap<>();
-		nl.put("app.title", "OSRS Voice Translator");
+		nl.put("app.title", "Voice Helper");
 		nl.put("app.slogan", "Jouw avontuur. Jouw taal. Jouw stem.");
 		nl.put("header.account", "Account: ");
 		nl.put("header.not_logged_in", "Niet ingelogd");
@@ -573,7 +573,7 @@ public class LanguageManager
 		STRINGS.put(SupportedLanguage.NL, nl);
 
 		Map<String, String> ja = new HashMap<>();
-		ja.put("app.title", "OSRS Voice Translator");
+		ja.put("app.title", "Voice Helper");
 		ja.put("app.slogan", "あなたの冒険を、あなたの言語と声で。");
 		ja.put("header.account", "アカウント: ");
 		ja.put("header.not_logged_in", "未ログイン");

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OSRS Voice Translator — Neural Local Voice Bridge (Kokoro-82M)
+Voice Helper — Neural Local Voice Bridge (Kokoro-82M)
 Developer: CK8
 
 100% free, unlimited, offline neural Text-to-Speech HTTP bridge on http://127.0.0.1:5055/tts.
@@ -214,7 +214,7 @@ class NeuralBridgeHandler(BaseHTTPRequestHandler):
 
 def main():
     global kokoro_engine
-    parser = argparse.ArgumentParser(description="OSRS Voice Translator Neural Bridge (Kokoro-82M)")
+    parser = argparse.ArgumentParser(description="Voice Helper Neural Bridge (Kokoro-82M)")
     parser.add_argument("--port", type=int, default=5055)
     args = parser.parse_args()
 

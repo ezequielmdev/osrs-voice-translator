@@ -1,8 +1,8 @@
 @echo off
-title OSRS Voice Translator - RuneLite Dev Launcher (CK8)
+title Voice Helper - RuneLite Dev Launcher (CK8)
 cd /d "%~dp0.."
 echo ===================================================================
-echo  OSRS Voice Translator - Official RuneLite Developer Launcher
+echo  Voice Helper - Official RuneLite Developer Launcher
 echo  Developer: CK8
 echo  Target Jagex Character: CK8
 echo  Authenticate manually via RuneLite's official Jagex Auth panel.

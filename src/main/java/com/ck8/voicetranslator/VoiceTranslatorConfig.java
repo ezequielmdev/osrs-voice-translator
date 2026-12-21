@@ -15,7 +15,7 @@ import net.runelite.client.config.ConfigSection;
 import net.runelite.client.config.Range;
 
 /**
- * Full RuneLite configuration interface for OSRS Voice Translator (Developer: CK8).
+ * Full RuneLite configuration interface for Voice Helper (Developer: CK8).
  */
 @ConfigGroup(VoiceTranslatorConfig.GROUP)
 public interface VoiceTranslatorConfig extends Config

@@ -1,5 +1,5 @@
 @echo off
-title OSRS Voice Translator - Kokoro-82M Neural Voice Bridge (127.0.0.1:5055)
+title Voice Helper - Kokoro-82M Neural Voice Bridge (127.0.0.1:5055)
 cd /d "%~dp0.."
 set "VENV_PY=%~dp0..\companion\neural\.venv\Scripts\python.exe"
 if not exist "%VENV_PY%" (

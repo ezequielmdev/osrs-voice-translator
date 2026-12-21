@@ -56,7 +56,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.util.ImageUtil;
 
 /**
- * OSRS Voice Translator — Official RuneLite Plugin (Developer: CK8).
+ * Voice Helper — Official RuneLite Plugin (Developer: CK8).
  * Slogan: "Your adventure. Your language. Your voice."
  *
  * Accessibility, real-time multilingual translation, translated subtitles, and automatic
@@ -69,10 +69,10 @@ import net.runelite.client.util.ImageUtil;
  */
 @Slf4j
 @PluginDescriptor(
-	name = "OSRS Voice Translator",
-	internalName = "osrs-voice-translator",
+	name = "Voice Helper",
+	internalName = "voice-helper",
 	description = "Real-time multilingual dialogue translation, subtitles, and automatic voice dubbing in 7 languages.",
-	tags = {"voice", "translator", "translation", "tts", "dubbing", "subtitles", "dialogue", "quest", "accessibility", "ck8"}
+	tags = {"voice", "helper", "translator", "translation", "tts", "dubbing", "subtitles", "dialogue", "quest", "accessibility", "ck8"}
 )
 public class VoiceTranslatorPlugin extends Plugin
 {
@@ -143,7 +143,7 @@ public class VoiceTranslatorPlugin extends Plugin
 			VoiceTranslatorPlugin.class, "/com/ck8/voicetranslator/panel_icon.png");
 
 		navButton = NavigationButton.builder()
-			.tooltip("OSRS Voice Translator")
+			.tooltip("Voice Helper")
 			.icon(icon)
 			.priority(6)
 			.panel(panel)
@@ -151,7 +151,7 @@ public class VoiceTranslatorPlugin extends Plugin
 		clientToolbar.addNavigation(navButton);
 
 		refreshAccountLabel();
-		log.info("OSRS Voice Translator started (language={}, provider={}, tts={})",
+		log.info("Voice Helper started (language={}, provider={}, tts={})",
 			config.language(), config.translationProvider(), config.voiceProvider());
 	}
 
@@ -171,7 +171,7 @@ public class VoiceTranslatorPlugin extends Plugin
 			navButton = null;
 		}
 		panel = null;
-		log.info("OSRS Voice Translator stopped.");
+		log.info("Voice Helper stopped.");
 	}
 
 	@Subscribe

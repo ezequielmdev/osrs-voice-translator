@@ -1,6 +1,6 @@
 # RuneLite Plugin Hub Submission Guide
 
-**Plugin:** OSRS Voice Translator (`osrs-voice-translator`)  
+**Plugin:** Voice Helper (`voice-helper`)  
 **Developer:** CK8  
 **Build Mode:** `build=standard` (zero external third-party JAR dependencies!)
 
@@ -23,8 +23,8 @@
    ```bash
    git rev-parse HEAD
    ```
-3. Fork https://github.com/runelite/plugin-hub and create a branch `osrs-voice-translator`.
-4. Create `plugins/osrs-voice-translator` with:
+3. Fork https://github.com/runelite/plugin-hub and create a branch `add-voice-helper`.
+4. Create `plugins/voice-helper` with:
    ```properties
    repository=https://github.com/ezequielmdev/osrs-voice-translator.git
    commit=<FULL_40_CHAR_COMMIT_SHA>

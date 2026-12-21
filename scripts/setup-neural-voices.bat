@@ -1,8 +1,8 @@
 @echo off
-title OSRS Voice Translator - Setup Kokoro-82M Neural Voices (Free / Offline)
+title Voice Helper - Setup Kokoro-82M Neural Voices (Free / Offline)
 cd /d "%~dp0.."
 echo ===========================================================================
-echo  OSRS Voice Translator - Neural RPG Voices Setup - Kokoro-82M Apache 2.0
+echo  Voice Helper - Neural RPG Voices Setup - Kokoro-82M Apache 2.0
 echo  Developer: CK8
 echo  100%% Free, Offline, Unlimited neural character voices: PT-BR, EN, ES, FR, JA
 echo ===========================================================================

@@ -1,6 +1,6 @@
 # Technical Architecture & Provider Feasibility Analysis
 
-**Plugin:** OSRS Voice Translator  
+**Plugin:** Voice Helper  
 **Developer:** CK8  
 **Slogan:** *Your adventure. Your language. Your voice.*
 

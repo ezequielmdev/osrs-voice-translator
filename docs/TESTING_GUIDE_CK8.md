@@ -1,6 +1,6 @@
 # Testing Guide — Account `CK8` & Jagex Launcher
 
-**Plugin:** OSRS Voice Translator  
+**Plugin:** Voice Helper  
 **Developer:** CK8
 
 ## 1. Official Jagex Launcher & Development Testing Model
@@ -18,9 +18,9 @@ Per RuneLite's official [**Using Jagex Accounts**](https://github.com/runelite/r
    ```
    This automatically starts:
    - The optional **Local Windows Voice Bridge** on `http://127.0.0.1:5055` (free, offline, zero extra installs, using Windows built-in voices).
-   - **RuneLite in developer mode** with **OSRS Voice Translator** pre-loaded for character **CK8**.
+   - **RuneLite in developer mode** with **Voice Helper** pre-loaded for character **CK8**.
 2. In RuneLite's right sidebar, click the official **Jagex Auth** icon and sign into your Jagex Account manually, then select **CK8** and click **Play Now**.
-3. Open the **OSRS Voice Translator** sidebar panel (cyan speech-wave icon).
+3. Open the **Voice Helper** sidebar panel (shield/microphone icon).
 4. Click **Test Voice** in the **Voice** tab to verify audio synthesis immediately before even talking to an NPC!
 
 ## 3. Live Manual Test Matrix for `CK8`

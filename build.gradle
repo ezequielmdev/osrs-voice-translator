@@ -49,7 +49,7 @@ tasks.withType(Test).configureEach {
 
 tasks.register('run', JavaExec) {
 	group = 'application'
-	description = 'Launch RuneLite in developer mode with OSRS Voice Translator loaded'
+	description = 'Launch RuneLite in developer mode with Voice Helper loaded'
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = pluginMainClass
 
