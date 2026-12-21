@@ -64,5 +64,6 @@ Then authenticate **manually** via RuneLite's official **Jagex Auth** sidebar pa
 ## Support & Community
 
 - **Developer:** CK8
+- **GitHub Repository:** https://github.com/ezequielmdev/osrs-voice-translator
 - **Support Discord:** https://discord.gg/j4MP3QSa8v
 - **License:** BSD-2-Clause
