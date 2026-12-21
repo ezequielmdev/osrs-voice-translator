@@ -1,0 +1,35 @@
+name: Build & Test OSRS Voice Translator
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Plugin Hub Rules (Zero ProcessBuilder/JNI/Reflection)
+        run: |
+          if grep -rnE "ProcessBuilder|Runtime\.getRuntime\(\)\.exec|System\.loadLibrary|com\.sun\.jna" src/main/java; then
+            echo "ERROR: Prohibited Plugin Hub API detected!"
+            exit 1
+          fi
+          echo "Plugin Hub static compliance check passed."
+
+      - name: Build and Run Automated Tests
+        run: ./gradlew test build --info
