@@ -47,7 +47,7 @@ public class LanguageManager
 		);
 		PREVIEW_PHRASES.put(
 			SupportedLanguage.JA,
-			"ようこそ冒険者よ！ギリノアへ。あなたの冒険、あなたの言葉、あなたの声で。"
+			"冒険者よ、ギエリノールへようこそ！あなたの冒険を、あなたの言語、あなたの声で楽しみましょう。"
 		);
 
 		Map<String, String> en = new HashMap<>();
@@ -574,7 +574,7 @@ public class LanguageManager
 
 		Map<String, String> ja = new HashMap<>();
 		ja.put("app.title", "OSRS Voice Translator");
-		ja.put("app.slogan", "あなたの冒険、あなたの言葉、あなたの声。");
+		ja.put("app.slogan", "あなたの冒険を、あなたの言語と声で。");
 		ja.put("header.account", "アカウント: ");
 		ja.put("header.not_logged_in", "未ログイン");
 		ja.put("header.quest_mode", "クエスト");

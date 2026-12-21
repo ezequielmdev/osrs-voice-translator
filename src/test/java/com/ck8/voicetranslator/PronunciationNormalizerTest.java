@@ -34,7 +34,7 @@ public class PronunciationNormalizerTest
 		assertTrue(norm.normalizeForSpeech("Welkom in Gielinor en Ardougne.", SupportedLanguage.NL).contains("Gielenor"));
 
 		String ja = norm.normalizeForSpeech("GielinorのVarrockとArdougneへようこそ！", SupportedLanguage.JA);
-		assertTrue(ja.contains("ギリノア"));
+		assertTrue(ja.contains("ギエリノール"));
 		assertTrue(ja.contains("ヴァロック"));
 		assertTrue(ja.contains("アルドイン"));
 	}

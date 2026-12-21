@@ -185,7 +185,7 @@ public class PronunciationNormalizer
 		addWord(ja, "OSRS", "ルーンスケープ");
 		addWord(ja, "Varrock Herald", "ヴァロック・ヘラルド");
 		addWord(ja, "Grand Exchange", "グランド・エクスチェンジ");
-		addWord(ja, "Gielinor", "ギリノア");
+		addWord(ja, "Gielinor", "ギエリノール");
 		addWord(ja, "Lumbridge", "ランブリッジ");
 		addWord(ja, "Varrock", "ヴァロック");
 		addWord(ja, "Falador", "ファラドール");
