@@ -23,10 +23,6 @@
   </a>
 </p>
 
-<p align="center">
-  🇺🇸 <strong>English Guide</strong> (below) &nbsp;|&nbsp; 🇧🇷 <a href="docs/GUIA_DE_USO_PT_BR.md"><strong>Guia Completo em Português (BR)</strong></a>
-</p>
-
 ---
 
 **Voice Helper** transforms Old School RuneScape into a full multilingual RPG experience with **automatic real-time dialogue translation directly inside OSRS's original parchment dialogue boxes**, **optional in-game subtitles**, and **character-aware voice dubbing** across **7 languages** — with **zero monthly fees required** and **100% RuneLite Plugin Hub compliance**.
@@ -256,7 +252,6 @@ Then authenticate **manually** using RuneLite's official **Jagex Auth** sidebar 
 
 ## Documentation & Community
 
-- 🇧🇷 [Guia Completo de Uso em Português (BR)](docs/GUIA_DE_USO_PT_BR.md)
 - 🏗️ [Technical Architecture & Feasibility Analysis](docs/TECHNICAL_ARCHITECTURE.md)
 - 🧪 [CK8 & Jagex Launcher Testing Guide](docs/TESTING_GUIDE_CK8.md)
 - 🚀 [RuneLite Plugin Hub Submission Guide](docs/PLUGIN_HUB_SUBMISSION.md)
