@@ -63,7 +63,7 @@ public class VoiceTranslatorPanel extends PluginPanel
 	public static final String PLUGIN_NAME = "OSRS Voice Translator";
 	public static final String DEVELOPER_NAME = "CK8";
 	public static final String PLUGIN_VERSION = "v1.0.0";
-	public static final String DISCORD_INVITE_URL = "https://discord.gg/Y7AAmYTDJY";
+	public static final String DISCORD_INVITE_URL = "https://discord.gg/j4MP3QSa8v";
 	public static final String GITHUB_REPO_URL = "https://github.com/ezequielmdev/osrs-voice-translator";
 
 	private static final String VIEW_VOICE = "VOICE";
