@@ -37,6 +37,9 @@ public class VoiceHttpClient
 		int clamped = Math.max(2, timeoutSeconds);
 		return baseClient.newBuilder()
 			.callTimeout(clamped, TimeUnit.SECONDS)
+			.readTimeout(clamped, TimeUnit.SECONDS)
+			.connectTimeout(Math.min(15, clamped), TimeUnit.SECONDS)
+			.writeTimeout(Math.min(15, clamped), TimeUnit.SECONDS)
 			.build();
 	}
 }
