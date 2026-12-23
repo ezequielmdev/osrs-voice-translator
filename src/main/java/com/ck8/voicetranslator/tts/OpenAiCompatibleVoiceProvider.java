@@ -80,7 +80,7 @@ public class OpenAiCompatibleVoiceProvider implements VoiceProvider
 			payload.addProperty("language", profile.getLanguage().getLocaleTag());
 		}
 
-		int timeoutSec = Math.max(20, config != null ? config.networkTimeoutSeconds() : 20);
+		int timeoutSec = Math.max(40, config != null ? config.networkTimeoutSeconds() : 40);
 		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request.Builder req = new Request.Builder()
