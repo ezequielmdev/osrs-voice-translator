@@ -29,6 +29,6 @@
    repository=https://github.com/ezequielmdev/osrs-voice-translator.git
    commit=<FULL_40_CHAR_COMMIT_SHA>
    authors=CK8
-   warning=When using external translation or TTS providers (such as the default free MyMemory API or optional DeepL/ElevenLabs), in-game NPC and quest dialogue text is sent to that selected service. Private, clan, friends, and player chats are excluded. You can also run 100% locally with LibreTranslate and the Local Voice Bridge.
+   warning=When enabled, in-game dialogue text and your IP address may be sent to third-party translation or TTS servers not controlled or verified by RuneLite developers. Private, clan, friends, and player chats are excluded.
    ```
 5. Open a Pull Request to `runelite/plugin-hub` and verify that both the **Build** workflow and **RuneLite Plugin Hub Checks** pass with green checkmarks.

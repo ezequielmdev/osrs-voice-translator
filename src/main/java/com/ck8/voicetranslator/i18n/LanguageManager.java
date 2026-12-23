@@ -80,7 +80,7 @@ public class LanguageManager
 		en.put("voice.status.speaking", "Status: Speaking...");
 		en.put("voice.status.paused", "Status: Paused");
 		en.put("voice.status.translating", "Status: Translating...");
-		en.put("voice.status.offline_tts", "Local Voice Bridge offline — showing subtitles. Start companion or choose another TTS provider.");
+		en.put("voice.status.offline_tts", "TTS provider unavailable or not configured — showing subtitles. Configure a TTS provider in Settings.");
 		en.put("dialogues.latest", "Latest Dialogue");
 		en.put("dialogues.speaker", "Speaker:");
 		en.put("dialogues.original", "Original:");
@@ -167,7 +167,7 @@ public class LanguageManager
 		es.put("voice.status.speaking", "Estado: Hablando...");
 		es.put("voice.status.paused", "Estado: En pausa");
 		es.put("voice.status.translating", "Estado: Traduciendo...");
-		es.put("voice.status.offline_tts", "Puente de Voz local desconectado — mostrando subtítulos. Inicia el puente o elige otro motor.");
+		es.put("voice.status.offline_tts", "Motor TTS no configurado o no disponible — mostrando subtítulos. Configura un proveedor en Ajustes.");
 		es.put("dialogues.latest", "Último Diálogo");
 		es.put("dialogues.speaker", "Personaje:");
 		es.put("dialogues.original", "Original:");
@@ -254,7 +254,7 @@ public class LanguageManager
 		pt.put("voice.status.speaking", "Status: Dublando...");
 		pt.put("voice.status.paused", "Status: Pausado");
 		pt.put("voice.status.translating", "Status: Traduzindo...");
-		pt.put("voice.status.offline_tts", "Ponte de Voz local offline — exibindo legendas. Inicie o Voice Bridge ou escolha outro provedor.");
+		pt.put("voice.status.offline_tts", "Motor TTS não configurado ou indisponível — exibindo legendas. Configure um provedor nas Configurações.");
 		pt.put("dialogues.latest", "Último Diálogo");
 		pt.put("dialogues.speaker", "Personagem:");
 		pt.put("dialogues.original", "Original:");
@@ -341,7 +341,7 @@ public class LanguageManager
 		de.put("voice.status.speaking", "Status: Spricht...");
 		de.put("voice.status.paused", "Status: Pausiert");
 		de.put("voice.status.translating", "Status: Übersetzt...");
-		de.put("voice.status.offline_tts", "Lokale Voice Bridge offline — Untertitel aktiv. Starte die Bridge oder wähle einen anderen Anbieter.");
+		de.put("voice.status.offline_tts", "TTS-Anbieter nicht konfiguriert oder nicht erreichbar — Untertitel aktiv. Wähle einen Anbieter in den Einstellungen.");
 		de.put("dialogues.latest", "Letzter Dialog");
 		de.put("dialogues.speaker", "Sprecher:");
 		de.put("dialogues.original", "Original:");
@@ -428,7 +428,7 @@ public class LanguageManager
 		fr.put("voice.status.speaking", "Statut : Lecture...");
 		fr.put("voice.status.paused", "Statut : En pause");
 		fr.put("voice.status.translating", "Statut : Traduction...");
-		fr.put("voice.status.offline_tts", "Pont Vocal local hors ligne — sous-titres actifs. Lancez le pont ou changez de moteur.");
+		fr.put("voice.status.offline_tts", "Moteur TTS non configuré ou indisponible — sous-titres actifs. Configurez un fournisseur dans les paramètres.");
 		fr.put("dialogues.latest", "Dernier Dialogue");
 		fr.put("dialogues.speaker", "Personnage :");
 		fr.put("dialogues.original", "Original :");
@@ -515,7 +515,7 @@ public class LanguageManager
 		nl.put("voice.status.speaking", "Status: Spreekt...");
 		nl.put("voice.status.paused", "Status: Gepauzeerd");
 		nl.put("voice.status.translating", "Status: Vertalen...");
-		nl.put("voice.status.offline_tts", "Lokale Voice Bridge offline — ondertitels actief. Start de bridge of kies een andere provider.");
+		nl.put("voice.status.offline_tts", "TTS-provider niet geconfigureerd of niet bereikbaar — ondertitels actief. Kies een provider in Instellingen.");
 		nl.put("dialogues.latest", "Laatste Dialoog");
 		nl.put("dialogues.speaker", "Spreker:");
 		nl.put("dialogues.original", "Origineel:");
@@ -602,7 +602,7 @@ public class LanguageManager
 		ja.put("voice.status.speaking", "状態: 再生中...");
 		ja.put("voice.status.paused", "状態: 一時停止");
 		ja.put("voice.status.translating", "状態: 翻訳中...");
-		ja.put("voice.status.offline_tts", "ローカルVoice Bridge未起動 — 字幕のみ表示中。Bridgeを起動するか他の音声エンジンを選択してください。");
+		ja.put("voice.status.offline_tts", "音声エンジン未設定または接続不可 — 字幕のみ表示中。設定でTTSプロバイダーを設定してください。");
 		ja.put("dialogues.latest", "最新の会話");
 		ja.put("dialogues.speaker", "話者:");
 		ja.put("dialogues.original", "原文:");

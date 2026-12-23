@@ -6,17 +6,16 @@ package com.ck8.voicetranslator.model;
  */
 public enum VoiceProviderType
 {
-	LOCAL_VOICE_BRIDGE("Local Voice Bridge (Kokoro-82M / OS Voices)", "http://127.0.0.1:5055/tts", "kokoro-82m"),
-	PIPER_HTTP("Piper TTS HTTP Server (Free / Offline)", "http://127.0.0.1:5002/", "piper"),
-	OMNIVOICE("OmniVoice (Local / vLLM-Omni HTTP)", "http://127.0.0.1:8000/v1/audio/speech", "omnivoice"),
-	COSYVOICE_3("CosyVoice 3 (Local FastAPI / OpenAI HTTP)", "http://127.0.0.1:50000/v1/audio/speech", "cosyvoice-3"),
-	INDEXTTS_2_5("IndexTTS 2.5 (Local FastAPI / OpenAI HTTP)", "http://127.0.0.1:8001/v1/audio/speech", "indextts-2.5"),
-	GPT_SOVITS("GPT-SoVITS (api_v2.py Local HTTP)", "http://127.0.0.1:9880/tts", "gpt-sovits-v2"),
-	SUPERTONIC_3("Supertonic 3 (Local ONNX HTTP)", "http://127.0.0.1:8002/v1/audio/speech", "supertonic-3"),
-	MOSS_TTS("MOSS-TTS (Local / vLLM-Omni HTTP)", "http://127.0.0.1:8003/v1/audio/speech", "moss-tts"),
-	KITTENTTS("KittenTTS (Ultra-Light Local HTTP)", "http://127.0.0.1:8005/v1/audio/speech", "kitten-tts"),
-	OPENAI_COMPATIBLE("OpenAI-Compatible TTS (Custom URL)", "http://127.0.0.1:8000/v1/audio/speech", "tts-1"),
 	ELEVENLABS_OPTIONAL("ElevenLabs API (Video Game AI Voices)", "https://api.elevenlabs.io/v1/text-to-speech/", "eleven_multilingual_v2"),
+	OPENAI_COMPATIBLE("OpenAI-Compatible TTS (Custom URL)", "http://127.0.0.1:8000/v1/audio/speech", "tts-1"),
+	PIPER_HTTP("Piper TTS HTTP Server", "http://127.0.0.1:5002/", "piper"),
+	OMNIVOICE("OmniVoice (vLLM-Omni HTTP)", "http://127.0.0.1:8000/v1/audio/speech", "omnivoice"),
+	COSYVOICE_3("CosyVoice 3 (OpenAI-Compatible HTTP)", "http://127.0.0.1:50000/v1/audio/speech", "cosyvoice-3"),
+	INDEXTTS_2_5("IndexTTS 2.5 (OpenAI-Compatible HTTP)", "http://127.0.0.1:8001/v1/audio/speech", "indextts-2.5"),
+	GPT_SOVITS("GPT-SoVITS (api_v2 HTTP)", "http://127.0.0.1:9880/tts", "gpt-sovits-v2"),
+	SUPERTONIC_3("Supertonic 3 (ONNX HTTP)", "http://127.0.0.1:8002/v1/audio/speech", "supertonic-3"),
+	MOSS_TTS("MOSS-TTS (vLLM-Omni HTTP)", "http://127.0.0.1:8003/v1/audio/speech", "moss-tts"),
+	KITTENTTS("KittenTTS (OpenAI-Compatible HTTP)", "http://127.0.0.1:8005/v1/audio/speech", "kitten-tts"),
 	SUBTITLES_ONLY("Disabled / Subtitles Only", "", "");
 
 	private final String displayName;

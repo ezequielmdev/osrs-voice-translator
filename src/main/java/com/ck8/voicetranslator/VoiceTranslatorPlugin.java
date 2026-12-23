@@ -23,8 +23,7 @@ import com.ck8.voicetranslator.ui.VoiceTranslatorPanel;
 import com.ck8.voicetranslator.voice.VoiceProfileManager;
 import com.google.inject.Provides;
 import java.awt.image.BufferedImage;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -42,7 +41,6 @@ import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.OverheadTextChanged;
-import net.runelite.client.RuneLite;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -53,6 +51,7 @@ import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
+import net.runelite.client.util.Filepath;
 import net.runelite.client.util.ImageUtil;
 
 /**
@@ -111,10 +110,17 @@ public class VoiceTranslatorPlugin extends Plugin
 	@Override
 	protected void startUp()
 	{
-		Path dataDir = Paths.get(RuneLite.RUNELITE_DIR.getAbsolutePath(), "osrs-voice-translator");
-		translationCache.configure(dataDir, config.maxTranslationCacheEntries());
-		audioCache.configure(dataDir, config.maxAudioCacheMb());
-		voiceProfileManager.setStorageDirectory(dataDir);
+		try
+		{
+			Filepath dataDir = getPluginDirectory();
+			translationCache.configure(dataDir, config.maxTranslationCacheEntries());
+			audioCache.configure(dataDir, config.maxAudioCacheMb());
+			voiceProfileManager.setStorageDirectory(dataDir);
+		}
+		catch (IOException e)
+		{
+			log.warn("Could not initialize plugin data directory: {}", e.getMessage());
+		}
 
 		languageManager.setCurrentLanguage(config.language());
 		audioPlaybackManager.setVolumePercent(config.volume());
@@ -505,10 +511,10 @@ public class VoiceTranslatorPlugin extends Plugin
 				}
 				if (synth.isSucceeded() && synth.getWavBytes() != null)
 				{
-					// Local Voice Bridge applies SSML/neural styles natively without speeding up speech;
-					// apply Java software pitch resampling for providers without native pitch control.
+					// ElevenLabs differentiates character archetypes natively; apply Java software pitch
+					// resampling for providers without native character pitch control.
 					float playbackPitch = config.applyArchetypePitchDsp()
-						&& config.voiceProvider() != com.ck8.voicetranslator.model.VoiceProviderType.LOCAL_VOICE_BRIDGE
+						&& config.voiceProvider() != com.ck8.voicetranslator.model.VoiceProviderType.ELEVENLABS_OPTIONAL
 						? profile.getPitchMultiplier()
 						: 1.0f;
 					AudioQueueManager.QueuedAudio item = new AudioQueueManager.QueuedAudio(

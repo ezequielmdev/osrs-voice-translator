@@ -3,35 +3,35 @@ package com.ck8.voicetranslator.cache;
 import com.ck8.voicetranslator.dialogue.DialogueParser;
 import com.ck8.voicetranslator.model.VoiceProfile;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.attribute.FileTime;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.client.util.Filepath;
 
 /**
- * Bounded local disk cache for synthesized WAV audio clips with automatic LRU cleanup.
+ * Bounded local disk cache for synthesized WAV audio clips with automatic cleanup.
+ * Uses RuneLite's {@link Filepath} API for all file I/O.
  */
 @Slf4j
 @Singleton
 public class AudioCache
 {
-	private Path audioDir;
+	private Filepath audioDir;
 	private long maxBytes = 100L * 1024L * 1024L;
 
-	public synchronized void configure(Path cacheDir, int maxMb)
+	public synchronized void configure(Filepath cacheDir, int maxMb)
 	{
 		this.maxBytes = Math.max(5L, maxMb) * 1024L * 1024L;
 		if (cacheDir != null)
 		{
-			this.audioDir = cacheDir.resolve("audio");
+			this.audioDir = cacheDir.join("audio");
 			try
 			{
-				Files.createDirectories(this.audioDir);
+				this.audioDir.createDirectories();
 			}
 			catch (IOException e)
 			{
@@ -55,15 +55,14 @@ public class AudioCache
 		{
 			return null;
 		}
-		Path file = audioDir.resolve(key + ".wav");
-		if (!Files.exists(file))
+		Filepath file = audioDir.joinSegment(key + ".wav");
+		if (!file.exists())
 		{
 			return null;
 		}
-		try
+		try (InputStream in = file.openInputStream())
 		{
-			Files.setLastModifiedTime(file, FileTime.fromMillis(System.currentTimeMillis()));
-			return Files.readAllBytes(file);
+			return in.readAllBytes();
 		}
 		catch (IOException e)
 		{
@@ -80,9 +79,9 @@ public class AudioCache
 		}
 		try
 		{
-			Files.createDirectories(audioDir);
-			Path file = audioDir.resolve(key + ".wav");
-			Files.write(file, wavBytes);
+			audioDir.createDirectories();
+			Filepath file = audioDir.joinSegment(key + ".wav");
+			file.write(wavBytes);
 			enforceSizeLimit();
 		}
 		catch (IOException e)
@@ -93,13 +92,13 @@ public class AudioCache
 
 	public synchronized int countClips()
 	{
-		if (audioDir == null || !Files.exists(audioDir))
+		if (audioDir == null || !audioDir.exists())
 		{
 			return 0;
 		}
-		try (Stream<Path> stream = Files.list(audioDir))
+		try (Stream<Filepath> stream = audioDir.walk(1))
 		{
-			return (int) stream.filter(p -> p.getFileName().toString().endsWith(".wav")).count();
+			return (int) stream.filter(p -> p.isFile() && p.getFileName().endsWith(".wav")).count();
 		}
 		catch (IOException e)
 		{
@@ -109,18 +108,18 @@ public class AudioCache
 
 	public synchronized long getTotalBytes()
 	{
-		if (audioDir == null || !Files.exists(audioDir))
+		if (audioDir == null || !audioDir.exists())
 		{
 			return 0L;
 		}
 		long total = 0L;
-		try (Stream<Path> stream = Files.list(audioDir))
+		try (Stream<Filepath> stream = audioDir.walk(1))
 		{
-			List<Path> files = new ArrayList<>();
-			stream.filter(Files::isRegularFile).forEach(files::add);
-			for (Path p : files)
+			List<Filepath> files = new ArrayList<>();
+			stream.filter(Filepath::isFile).forEach(files::add);
+			for (Filepath p : files)
 			{
-				total += Files.size(p);
+				total += p.size();
 			}
 		}
 		catch (IOException ignored)
@@ -131,17 +130,17 @@ public class AudioCache
 
 	public synchronized void clear()
 	{
-		if (audioDir == null || !Files.exists(audioDir))
+		if (audioDir == null || !audioDir.exists())
 		{
 			return;
 		}
-		try (Stream<Path> stream = Files.list(audioDir))
+		try (Stream<Filepath> stream = audioDir.walk(1))
 		{
-			List<Path> files = new ArrayList<>();
-			stream.filter(Files::isRegularFile).forEach(files::add);
-			for (Path p : files)
+			List<Filepath> files = new ArrayList<>();
+			stream.filter(Filepath::isFile).forEach(files::add);
+			for (Filepath p : files)
 			{
-				Files.deleteIfExists(p);
+				p.deleteIfExists();
 			}
 		}
 		catch (IOException e)
@@ -152,22 +151,22 @@ public class AudioCache
 
 	public synchronized void enforceSizeLimit()
 	{
-		if (audioDir == null || !Files.exists(audioDir))
+		if (audioDir == null || !audioDir.exists())
 		{
 			return;
 		}
 		try
 		{
-			List<Path> files = new ArrayList<>();
-			try (Stream<Path> stream = Files.list(audioDir))
+			List<Filepath> files = new ArrayList<>();
+			try (Stream<Filepath> stream = audioDir.walk(1))
 			{
-				stream.filter(Files::isRegularFile).forEach(files::add);
+				stream.filter(Filepath::isFile).forEach(files::add);
 			}
 
 			long total = 0L;
-			for (Path p : files)
+			for (Filepath p : files)
 			{
-				total += Files.size(p);
+				total += p.size();
 			}
 			if (total <= maxBytes)
 			{
@@ -177,7 +176,7 @@ public class AudioCache
 			files.sort(Comparator.comparingLong(p -> {
 				try
 				{
-					return Files.getLastModifiedTime(p).toMillis();
+					return p.getLastModifiedTime().toMillis();
 				}
 				catch (IOException e)
 				{
@@ -185,17 +184,15 @@ public class AudioCache
 				}
 			}));
 
-			for (Path p : files)
+			for (Filepath p : files)
 			{
 				if (total <= maxBytes)
 				{
 					break;
 				}
-				long size = Files.size(p);
-				if (Files.deleteIfExists(p))
-				{
-					total -= size;
-				}
+				long size = p.size();
+				p.deleteIfExists();
+				total -= size;
 			}
 		}
 		catch (IOException e)

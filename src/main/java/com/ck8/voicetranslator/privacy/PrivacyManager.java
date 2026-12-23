@@ -178,7 +178,7 @@ public class PrivacyManager
 		{
 			return com.ck8.voicetranslator.tts.OpenAiCompatibleVoiceProvider.resolveEndpoint(config);
 		}
-		return config.localVoiceBridgeUrl();
+		return "";
 	}
 
 	public String buildPrivacySummary(VoiceTranslatorConfig config)

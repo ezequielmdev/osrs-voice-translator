@@ -3,10 +3,10 @@ package com.ck8.voicetranslator.tts;
 import com.ck8.voicetranslator.VoiceTranslatorConfig;
 import com.ck8.voicetranslator.i18n.SupportedLanguage;
 import com.ck8.voicetranslator.model.VoiceProfile;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import okhttp3.MediaType;
@@ -17,7 +17,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * Native HTTP integration for GPT-SoVITS (official api_v2.py server, default http://127.0.0.1:9880/tts).
+ * Native HTTP integration for GPT-SoVITS (api_v2 HTTP server, default http://127.0.0.1:9880/tts).
  * Zero extra JAR dependencies; streams standard WAV bytes directly into AudioPlaybackManager.
  */
 @Singleton
@@ -25,13 +25,13 @@ public class GptSovitsVoiceProvider implements VoiceProvider
 {
 	private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
 
-	private final OkHttpClient okHttpClient;
+	private final VoiceHttpClient httpClient;
 	private final Gson gson;
 
 	@Inject
-	public GptSovitsVoiceProvider(OkHttpClient okHttpClient, Gson gson)
+	public GptSovitsVoiceProvider(VoiceHttpClient httpClient, Gson gson)
 	{
-		this.okHttpClient = okHttpClient;
+		this.httpClient = httpClient;
 		this.gson = gson;
 	}
 
@@ -80,9 +80,7 @@ public class GptSovitsVoiceProvider implements VoiceProvider
 		}
 
 		int timeoutSec = config != null ? Math.max(20, config.networkTimeoutSeconds()) : 20;
-		OkHttpClient client = okHttpClient.newBuilder()
-			.callTimeout(timeoutSec, TimeUnit.SECONDS)
-			.build();
+		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request request = new Request.Builder()
 			.url(url)

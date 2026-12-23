@@ -2,10 +2,10 @@ package com.ck8.voicetranslator.tts;
 
 import com.ck8.voicetranslator.VoiceTranslatorConfig;
 import com.ck8.voicetranslator.model.VoiceProfile;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import okhttp3.MediaType;
@@ -16,21 +16,21 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * Connects to an official local Piper TTS HTTP server (python -m piper.http_server).
- * Free, 100% offline neural voices supporting all 7 languages, returning standard WAV bytes.
+ * Connects to a Piper TTS HTTP server (e.g., python -m piper.http_server).
+ * Streams standard WAV bytes directly into AudioPlaybackManager.
  */
 @Singleton
 public class PiperHttpVoiceProvider implements VoiceProvider
 {
 	private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
 
-	private final OkHttpClient okHttpClient;
+	private final VoiceHttpClient httpClient;
 	private final Gson gson;
 
 	@Inject
-	public PiperHttpVoiceProvider(OkHttpClient okHttpClient, Gson gson)
+	public PiperHttpVoiceProvider(VoiceHttpClient httpClient, Gson gson)
 	{
-		this.okHttpClient = okHttpClient;
+		this.httpClient = httpClient;
 		this.gson = gson;
 	}
 
@@ -66,9 +66,7 @@ public class PiperHttpVoiceProvider implements VoiceProvider
 		payload.addProperty("length_scale", lengthScale);
 
 		int timeoutSec = config != null ? Math.max(2, config.networkTimeoutSeconds()) : 8;
-		OkHttpClient client = okHttpClient.newBuilder()
-			.callTimeout(timeoutSec, TimeUnit.SECONDS)
-			.build();
+		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request request = new Request.Builder()
 			.url(url)

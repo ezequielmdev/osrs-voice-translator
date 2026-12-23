@@ -8,14 +8,12 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.client.util.Filepath;
 
 /**
  * Bounded LRU local cache for dialogue translations with JSON disk persistence.
@@ -32,7 +30,7 @@ public class TranslationCache
 	private final Gson gson;
 	private final Map<String, String> lruMap = new LinkedHashMap<>(256, 0.75f, true);
 	private int maxEntries = 5000;
-	private Path storageFile;
+	private Filepath storageFile;
 	private boolean dirty = false;
 
 	@Inject
@@ -41,12 +39,12 @@ public class TranslationCache
 		this.gson = gson;
 	}
 
-	public synchronized void configure(Path cacheDir, int maxEntries)
+	public synchronized void configure(Filepath cacheDir, int maxEntries)
 	{
 		this.maxEntries = Math.max(100, maxEntries);
 		if (cacheDir != null)
 		{
-			Path newFile = cacheDir.resolve("translations-cache.json");
+			Filepath newFile = cacheDir.join("translations-cache.json");
 			if (!newFile.equals(this.storageFile))
 			{
 				this.storageFile = newFile;
@@ -91,7 +89,7 @@ public class TranslationCache
 		{
 			try
 			{
-				Files.deleteIfExists(storageFile);
+				storageFile.deleteIfExists();
 			}
 			catch (IOException e)
 			{
@@ -108,8 +106,12 @@ public class TranslationCache
 		}
 		try
 		{
-			Files.createDirectories(storageFile.getParent());
-			try (Writer writer = Files.newBufferedWriter(storageFile, StandardCharsets.UTF_8))
+			Filepath parent = storageFile.getParent();
+			if (parent != null)
+			{
+				parent.createDirectories();
+			}
+			try (Writer writer = storageFile.openBufferedWriter())
 			{
 				gson.toJson(lruMap, CACHE_TYPE, writer);
 			}
@@ -123,11 +125,11 @@ public class TranslationCache
 
 	private void loadFromDisk()
 	{
-		if (storageFile == null || !Files.exists(storageFile))
+		if (storageFile == null || !storageFile.exists())
 		{
 			return;
 		}
-		try (Reader reader = Files.newBufferedReader(storageFile, StandardCharsets.UTF_8))
+		try (Reader reader = storageFile.openBufferedReader())
 		{
 			Map<String, String> loaded = gson.fromJson(reader, CACHE_TYPE);
 			if (loaded != null)

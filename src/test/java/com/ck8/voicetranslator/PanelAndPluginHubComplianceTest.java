@@ -40,7 +40,7 @@ public class PanelAndPluginHubComplianceTest
 		when(config.voicePitchPercent()).thenReturn(100);
 		when(config.playbackMode()).thenReturn(PlaybackMode.INSTANT);
 		when(config.translationProvider()).thenReturn(TranslationProviderType.MYMEMORY_FREE);
-		when(config.voiceProvider()).thenReturn(VoiceProviderType.LOCAL_VOICE_BRIDGE);
+		when(config.voiceProvider()).thenReturn(VoiceProviderType.ELEVENLABS_OPTIONAL);
 		when(config.subtitleMode()).thenReturn(SubtitleMode.AUDIO_AND_SUBTITLE);
 		when(config.defaultMaleVoice()).thenReturn("auto-male");
 		when(config.defaultFemaleVoice()).thenReturn("auto-female");
@@ -84,7 +84,13 @@ public class PanelAndPluginHubComplianceTest
 			"System.loadLibrary",
 			"com.sun.jna",
 			"new OkHttpClient(",
-			"new Gson("
+			"new Gson(",
+			".interrupt()",
+			"Thread.sleep(",
+			"java.nio.file.Files",
+			"java.nio.file.Paths",
+			"Filepath.Unchecked",
+			"LocalVoiceBridge"
 		};
 
 		try (Stream<Path> stream = Files.walk(mainJava))

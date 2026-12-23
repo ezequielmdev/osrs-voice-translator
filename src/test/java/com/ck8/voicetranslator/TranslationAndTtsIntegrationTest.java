@@ -8,6 +8,7 @@ import com.ck8.voicetranslator.model.TranslationProviderType;
 import com.ck8.voicetranslator.model.VoiceArchetype;
 import com.ck8.voicetranslator.model.VoiceProfile;
 import com.ck8.voicetranslator.model.VoiceProviderType;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.ck8.voicetranslator.privacy.PrivacyManager;
 import com.ck8.voicetranslator.translation.DeepLTranslationProvider;
 import com.ck8.voicetranslator.translation.LibreTranslateProvider;
@@ -16,7 +17,6 @@ import com.ck8.voicetranslator.translation.OfflineGlossaryTranslationProvider;
 import com.ck8.voicetranslator.translation.TranslationService;
 import com.ck8.voicetranslator.tts.ElevenLabsVoiceProvider;
 import com.ck8.voicetranslator.tts.GptSovitsVoiceProvider;
-import com.ck8.voicetranslator.tts.LocalVoiceBridgeProvider;
 import com.ck8.voicetranslator.tts.OpenAiCompatibleVoiceProvider;
 import com.ck8.voicetranslator.tts.PiperHttpVoiceProvider;
 import com.ck8.voicetranslator.tts.TextToSpeechService;
@@ -29,6 +29,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import net.runelite.client.util.Filepath;
 import okhttp3.OkHttpClient;
 import org.junit.After;
 import org.junit.Before;
@@ -45,22 +47,27 @@ public class TranslationAndTtsIntegrationTest
 	private HttpServer server;
 	private int port;
 	private OkHttpClient okHttpClient;
+	private VoiceHttpClient voiceHttpClient;
 	private Gson gson;
 	private AtomicInteger translateHits;
 	private AtomicInteger ttsHits;
+	private AtomicReference<String> lastUserAgent;
 
 	@Before
 	public void setUp() throws Exception
 	{
 		okHttpClient = new OkHttpClient();
+		voiceHttpClient = new VoiceHttpClient(okHttpClient);
 		gson = new Gson();
 		translateHits = new AtomicInteger();
 		ttsHits = new AtomicInteger();
+		lastUserAgent = new AtomicReference<>("");
 
 		server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
 		port = server.getAddress().getPort();
 
 		server.createContext("/mymemory", exchange -> {
+			lastUserAgent.set(exchange.getRequestHeaders().getFirst("User-Agent"));
 			translateHits.incrementAndGet();
 			byte[] resp = "{\"responseData\":{\"translatedText\":\"Bem-vindo a Lumbridge!\"},\"quotaFinished\":false}".getBytes(StandardCharsets.UTF_8);
 			exchange.getResponseHeaders().add("Content-Type", "application/json");
@@ -72,6 +79,7 @@ public class TranslationAndTtsIntegrationTest
 		});
 
 		server.createContext("/libre", exchange -> {
+			lastUserAgent.set(exchange.getRequestHeaders().getFirst("User-Agent"));
 			translateHits.incrementAndGet();
 			byte[] resp = "{\"translatedText\":\"Willkommen in Lumbridge!\"}".getBytes(StandardCharsets.UTF_8);
 			exchange.getResponseHeaders().add("Content-Type", "application/json");
@@ -83,6 +91,7 @@ public class TranslationAndTtsIntegrationTest
 		});
 
 		server.createContext("/tts", exchange -> {
+			lastUserAgent.set(exchange.getRequestHeaders().getFirst("User-Agent"));
 			ttsHits.incrementAndGet();
 			byte[] wav = AudioPlaybackManager.wrapPcmAsWav(new byte[320], 22050, 16, 1);
 			exchange.getResponseHeaders().add("Content-Type", "audio/wav");
@@ -117,15 +126,15 @@ public class TranslationAndTtsIntegrationTest
 	{
 		Path tempDir = Files.createTempDirectory("osrs-vt-int-trans");
 		TranslationCache cache = new TranslationCache(gson);
-		cache.configure(tempDir, 500);
+		cache.configure(Filepath.Unchecked.getRooted(tempDir), 500);
 
 		TranslationService service = new TranslationService(
 			cache,
 			new PrivacyManager(),
 			new OfflineGlossaryTranslationProvider(),
-			new MyMemoryTranslationProvider(okHttpClient, gson, "http://127.0.0.1:" + port + "/mymemory"),
-			new LibreTranslateProvider(okHttpClient, gson),
-			new DeepLTranslationProvider(okHttpClient, gson)
+			new MyMemoryTranslationProvider(voiceHttpClient, gson, "http://127.0.0.1:" + port + "/mymemory"),
+			new LibreTranslateProvider(voiceHttpClient, gson),
+			new DeepLTranslationProvider(voiceHttpClient, gson)
 		);
 
 		VoiceTranslatorConfig config = mock(VoiceTranslatorConfig.class);
@@ -171,15 +180,16 @@ public class TranslationAndTtsIntegrationTest
 			cache,
 			new PrivacyManager(),
 			new OfflineGlossaryTranslationProvider(),
-			new MyMemoryTranslationProvider(okHttpClient, gson, "http://127.0.0.1:" + port + "/fail"),
-			new LibreTranslateProvider(okHttpClient, gson),
-			new DeepLTranslationProvider(okHttpClient, gson)
+			new MyMemoryTranslationProvider(voiceHttpClient, gson, "http://127.0.0.1:" + port + "/fail"),
+			new LibreTranslateProvider(voiceHttpClient, gson),
+			new DeepLTranslationProvider(voiceHttpClient, gson)
 		);
 		TranslationService.TranslationResult failRes = failingService
 			.translateAsync("A brand new untranslated sentence.", SupportedLanguage.FR, config)
 			.get(5, TimeUnit.SECONDS);
 		assertFalse(failRes.isSucceeded());
 		assertEquals("A brand new untranslated sentence.", failRes.getTranslatedText());
+		assertEquals(VoiceHttpClient.USER_AGENT, lastUserAgent.get());
 		failingService.shutDown();
 
 		service.shutDown();
@@ -190,20 +200,19 @@ public class TranslationAndTtsIntegrationTest
 	{
 		Path tempDir = Files.createTempDirectory("osrs-vt-int-tts");
 		AudioCache audioCache = new AudioCache();
-		audioCache.configure(tempDir, 20);
+		audioCache.configure(Filepath.Unchecked.getRooted(tempDir), 20);
 
 		TextToSpeechService tts = new TextToSpeechService(
 			audioCache,
-			new LocalVoiceBridgeProvider(okHttpClient, gson),
-			new PiperHttpVoiceProvider(okHttpClient, gson),
-			new GptSovitsVoiceProvider(okHttpClient, gson),
-			new OpenAiCompatibleVoiceProvider(okHttpClient, gson),
-			new ElevenLabsVoiceProvider(okHttpClient, gson)
+			new PiperHttpVoiceProvider(voiceHttpClient, gson),
+			new GptSovitsVoiceProvider(voiceHttpClient, gson),
+			new OpenAiCompatibleVoiceProvider(voiceHttpClient, gson),
+			new ElevenLabsVoiceProvider(voiceHttpClient, gson)
 		);
 
 		VoiceTranslatorConfig config = mock(VoiceTranslatorConfig.class);
-		when(config.voiceProvider()).thenReturn(VoiceProviderType.LOCAL_VOICE_BRIDGE);
-		when(config.localVoiceBridgeUrl()).thenReturn("http://127.0.0.1:" + port + "/tts");
+		when(config.voiceProvider()).thenReturn(VoiceProviderType.PIPER_HTTP);
+		when(config.piperHttpUrl()).thenReturn("http://127.0.0.1:" + port + "/tts");
 		when(config.enableAudioCache()).thenReturn(true);
 		when(config.networkTimeoutSeconds()).thenReturn(5);
 
@@ -215,6 +224,7 @@ public class TranslationAndTtsIntegrationTest
 		assertFalse(s1.isFromCache());
 		assertNotNull(s1.getWavBytes());
 		assertEquals(1, ttsHits.get());
+		assertEquals(VoiceHttpClient.USER_AGENT, lastUserAgent.get());
 
 		// Second call hits local WAV cache
 		TextToSpeechService.SynthesisResult s2 = tts.synthesizeAsync("Bem-vindo a Lumbridge!", profile, config)

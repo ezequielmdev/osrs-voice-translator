@@ -17,7 +17,7 @@ Per RuneLite's official [**Using Jagex Accounts**](https://github.com/runelite/r
    .\scripts\launch-ck8.bat
    ```
    This automatically starts:
-   - The optional **Local Windows Voice Bridge** on `http://127.0.0.1:5055` (free, offline, zero extra installs, using Windows built-in voices).
+   - Your chosen HTTP TTS service configured in Settings (e.g., ElevenLabs API key, Piper HTTP, or OpenAI-compatible TTS server).
    - **RuneLite in developer mode** with **Voice Helper** pre-loaded for character **CK8**.
 2. In RuneLite's right sidebar, click the official **Jagex Auth** icon and sign into your Jagex Account manually, then select **CK8** and click **Play Now**.
 3. Open the **Voice Helper** sidebar panel (shield/microphone icon).
@@ -36,7 +36,7 @@ Per RuneLite's official [**Using Jagex Accounts**](https://github.com/runelite/r
 | 7 | **Quest Immersion Mode** | Prioritizes quest/NPC/narrative lines and subtitles while ignoring system spam | Pending manual live run |
 | 8 | **Custom Per-NPC Voice** | Assign custom archetype/voice to `Hans` in Characters tab, verify persistence across client restart | Pending manual live run |
 | 9 | **Logout / World Hop / Reconnect** | Active audio stops immediately on logout/hop; subtitles clear; resumes cleanly after logging back into `CK8` | Pending manual live run |
-| 10 | **Provider Offline Failure** | Close Voice Bridge window; verify plugin gracefully displays offline status and continues showing translated subtitles with zero crashes or FPS drops | Pending manual live run |
+| 10 | **Provider Offline Failure** | Point TTS to an unreachable URL or clear API key; verify plugin gracefully displays offline status and continues showing translated subtitles with zero crashes or FPS drops | Pending manual live run |
 | 11 | **Privacy Isolation** | Send/receive Private, Clan, Friends, and Public player chat; verify ZERO player messages appear in Dialogues history or leave the client | Pending manual live run |
 
 > **Honest Test Disclosure:** Automated unit and loopback HTTP integration tests are executed by `./gradlew test`. Live in-game tests on account **CK8** require manual Jagex Account authentication by the account owner and are explicitly marked *Pending manual live run* until executed by the owner.

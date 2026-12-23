@@ -32,10 +32,10 @@ To achieve **free, multilingual, multi-voice real-time translation & dubbing** w
    - **Offline OSRS Glossary + Persistent Local Cache (`TranslationCache`)**: Instant zero-latency offline lookup for cached dialogues and common OSRS phrases.
 
 3. **Text-to-Speech Providers (Interface: `VoiceProvider`)**:
-   - **Local OS Voice Bridge (`http://127.0.0.1:5055/tts`)** (Default): Talks over local loopback HTTP to our optional, open-source companion bridge (`companion/windows/voice-bridge.ps1` using Windows built-in SAPI5 voices, or `companion/unix/voice-bridge.py` using macOS `say` / Linux `espeak-ng`). **Zero `ProcessBuilder` or JNI inside RuneLite!**
-   - **Piper HTTP Server (`http://127.0.0.1:5002/`)**: Connects directly to official Piper neural TTS (`python -m piper.http_server`) for studio-grade offline voices in all 7 languages.
-   - **OpenAI-Compatible TTS (`/v1/audio/speech` WAV)**: Compatible with local Kokoro-FastAPI, OpenedAI-Speech, Éist, or OpenAI.
    - **ElevenLabs (Optional)**: Requests `pcm_24000` and wraps it to WAV in-memory with zero MP3 decoder dependency.
+   - **Piper HTTP Server (`http://127.0.0.1:5002/`)**: Connects directly to Piper neural TTS HTTP servers for WAV synthesis.
+   - **OpenAI-Compatible TTS (`/v1/audio/speech` WAV)**: Compatible with OpenAI TTS or standard OpenAI-compatible HTTP TTS servers.
+   - **GPT-SoVITS (`api_v2` HTTP)**: Native WAV HTTP integration.
    - **Subtitles Only**: Pure offline/silent mode.
 
 ---
@@ -65,7 +65,7 @@ com.ck8.voicetranslator
 ├── tts/
 │   ├── VoiceProvider.java            # Pluggable WAV TTS contract
 │   ├── TextToSpeechService.java      # Async executor, AudioCache lookup, in-flight coalescing
-│   ├── LocalVoiceBridgeProvider.java
+│   ├── GptSovitsVoiceProvider.java
 │   ├── PiperHttpVoiceProvider.java
 │   ├── OpenAiCompatibleVoiceProvider.java
 │   └── ElevenLabsVoiceProvider.java
@@ -101,6 +101,6 @@ com.ck8.voicetranslator
 
 ### Known OSRS / RuneLite API Limitations
 1. **Pre-rendered Image Graphics / Sprite-Only Text**: Quest puzzles or interface banners drawn purely as baked sprite textures without widget `text` strings cannot be read via RuneLite's official Widget API (OCR is intentionally not used).
-2. **Audio Synthesis Without a Running Local Voice Bridge or Cloud Key**: Because RuneLite Plugin Hub forbids `ProcessBuilder` and JNI, native OS voices cannot be invoked directly inside the RuneLite JVM. Users run the zero-install `scripts/launch-voice-bridge.bat` (Windows) or `scripts/launch-voice-bridge.sh` (Linux/macOS), or point the plugin to a local Piper/Kokoro HTTP server; if offline, the plugin automatically degrades to translated subtitles without crashing.
+2. **Audio Synthesis Without a Configured TTS Service**: If no TTS API key or HTTP TTS server is configured (or if the server is offline), the plugin automatically degrades to translated in-game dialogues and subtitles without crashing.
 3. **Windows SAPI5 Language Packs**: On Windows, `System.Speech` speaks each language using installed Windows Speech language packs (e.g., `Microsoft Maria Desktop` for `pt-BR`, `David/Zira` for `en-US`). Installing extra Windows speech packs or using **Piper HTTP** unlocks native neural voices for all 7 languages.
 4. **MyMemory Anonymous Quota**: Without an optional email configured, MyMemory's public free tier allows 5,000 characters/day (50,000 characters/day with an email). Local `TranslationCache` makes repeated lines zero-cost forever, and local `LibreTranslate` removes all quotas entirely.

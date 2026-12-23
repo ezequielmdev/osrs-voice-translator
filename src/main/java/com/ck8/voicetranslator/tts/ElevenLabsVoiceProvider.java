@@ -4,10 +4,10 @@ import com.ck8.voicetranslator.VoiceTranslatorConfig;
 import com.ck8.voicetranslator.audio.AudioPlaybackManager;
 import com.ck8.voicetranslator.model.VoiceArchetype;
 import com.ck8.voicetranslator.model.VoiceProfile;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import okhttp3.MediaType;
@@ -44,19 +44,19 @@ public class ElevenLabsVoiceProvider implements VoiceProvider
 	static final String VOICE_CREATURE = "nPczCjzI2devNBz1zQrb";    // Brian (expressive character)
 	static final String VOICE_MAGICAL = "21m00Tcm4TlvDq8ikWAM";     // Rachel (mystical/calm)
 
-	private final OkHttpClient okHttpClient;
+	private final VoiceHttpClient httpClient;
 	private final Gson gson;
 	private final String overrideBaseUrl;
 
 	@Inject
-	public ElevenLabsVoiceProvider(OkHttpClient okHttpClient, Gson gson)
+	public ElevenLabsVoiceProvider(VoiceHttpClient httpClient, Gson gson)
 	{
-		this(okHttpClient, gson, null);
+		this(httpClient, gson, null);
 	}
 
-	public ElevenLabsVoiceProvider(OkHttpClient okHttpClient, Gson gson, String overrideBaseUrl)
+	public ElevenLabsVoiceProvider(VoiceHttpClient httpClient, Gson gson, String overrideBaseUrl)
 	{
-		this.okHttpClient = okHttpClient;
+		this.httpClient = httpClient;
 		this.gson = gson;
 		this.overrideBaseUrl = overrideBaseUrl;
 	}
@@ -99,9 +99,7 @@ public class ElevenLabsVoiceProvider implements VoiceProvider
 		payload.add("voice_settings", voiceSettings);
 
 		int timeoutSec = Math.max(4, config.networkTimeoutSeconds());
-		OkHttpClient client = okHttpClient.newBuilder()
-			.callTimeout(timeoutSec, TimeUnit.SECONDS)
-			.build();
+		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request request = new Request.Builder()
 			.url(endpoint)

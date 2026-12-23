@@ -52,7 +52,7 @@ public interface VoiceTranslatorConfig extends Config
 
 	@ConfigSection(
 		name = "Text-to-Speech Provider",
-		description = "Choose free local OS Voice Bridge, Piper HTTP, OpenAI-compatible, or optional ElevenLabs",
+		description = "Connect directly to ElevenLabs, OpenAI-compatible TTS APIs, Piper HTTP, or GPT-SoVITS",
 		position = 4
 	)
 	String ttsSection = "ttsSection";
@@ -361,33 +361,21 @@ public interface VoiceTranslatorConfig extends Config
 	@ConfigItem(
 		keyName = "voiceProvider",
 		name = "Text-to-Speech engine",
-		description = "Choose Local Voice Bridge (Kokoro-82M/OS), Piper, OmniVoice, CosyVoice 3, IndexTTS 2.5, GPT-SoVITS, Supertonic 3, MOSS-TTS, KittenTTS, OpenAI-Compatible, or ElevenLabs",
+		description = "Choose ElevenLabs, OpenAI-Compatible, Piper HTTP, OmniVoice, CosyVoice 3, IndexTTS 2.5, GPT-SoVITS, Supertonic 3, MOSS-TTS, KittenTTS, or Subtitles Only",
 		section = ttsSection,
 		position = 0
 	)
 	default VoiceProviderType voiceProvider()
 	{
-		return VoiceProviderType.LOCAL_VOICE_BRIDGE;
-	}
-
-	@ConfigItem(
-		keyName = "localVoiceBridgeUrl",
-		name = "Local Voice Bridge URL",
-		description = "Loopback HTTP URL for the optional cross-platform Local OS Voice Bridge (Windows SAPI / macOS say / Linux espeak-ng)",
-		section = ttsSection,
-		position = 1
-	)
-	default String localVoiceBridgeUrl()
-	{
-		return "http://127.0.0.1:5055/tts";
+		return VoiceProviderType.ELEVENLABS_OPTIONAL;
 	}
 
 	@ConfigItem(
 		keyName = "piperHttpUrl",
 		name = "Piper HTTP server URL",
-		description = "Loopback HTTP URL for a local Piper neural TTS server (python -m piper.http_server)",
+		description = "HTTP URL for a Piper neural TTS server",
 		section = ttsSection,
-		position = 2
+		position = 1
 	)
 	default String piperHttpUrl()
 	{
@@ -397,9 +385,9 @@ public interface VoiceTranslatorConfig extends Config
 	@ConfigItem(
 		keyName = "openAiCompatibleTtsUrl",
 		name = "OpenAI-compatible / Neural TTS URL",
-		description = "Endpoint for OmniVoice, CosyVoice 3, IndexTTS 2.5, Supertonic 3, MOSS-TTS, KittenTTS, Kokoro-FastAPI, or OpenAI /v1/audio/speech (WAV)",
+		description = "Endpoint for OpenAI /v1/audio/speech or compatible HTTP TTS servers (OmniVoice, CosyVoice 3, IndexTTS 2.5, Supertonic 3, MOSS-TTS, KittenTTS)",
 		section = ttsSection,
-		position = 3
+		position = 2
 	)
 	default String openAiCompatibleTtsUrl()
 	{

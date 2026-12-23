@@ -26,7 +26,6 @@ public class TextToSpeechService
 {
 	private final AudioCache audioCache;
 	private final PronunciationNormalizer pronunciationNormalizer;
-	private final LocalVoiceBridgeProvider localVoiceBridgeProvider;
 	private final PiperHttpVoiceProvider piperHttpVoiceProvider;
 	private final GptSovitsVoiceProvider gptSovitsVoiceProvider;
 	private final OpenAiCompatibleVoiceProvider openAiCompatibleVoiceProvider;
@@ -37,7 +36,6 @@ public class TextToSpeechService
 
 	public TextToSpeechService(
 		AudioCache audioCache,
-		LocalVoiceBridgeProvider localVoiceBridgeProvider,
 		PiperHttpVoiceProvider piperHttpVoiceProvider,
 		GptSovitsVoiceProvider gptSovitsVoiceProvider,
 		OpenAiCompatibleVoiceProvider openAiCompatibleVoiceProvider,
@@ -46,7 +44,6 @@ public class TextToSpeechService
 		this(
 			audioCache,
 			new PronunciationNormalizer(),
-			localVoiceBridgeProvider,
 			piperHttpVoiceProvider,
 			gptSovitsVoiceProvider,
 			openAiCompatibleVoiceProvider,
@@ -58,7 +55,6 @@ public class TextToSpeechService
 	public TextToSpeechService(
 		AudioCache audioCache,
 		PronunciationNormalizer pronunciationNormalizer,
-		LocalVoiceBridgeProvider localVoiceBridgeProvider,
 		PiperHttpVoiceProvider piperHttpVoiceProvider,
 		GptSovitsVoiceProvider gptSovitsVoiceProvider,
 		OpenAiCompatibleVoiceProvider openAiCompatibleVoiceProvider,
@@ -66,7 +62,6 @@ public class TextToSpeechService
 	{
 		this.audioCache = audioCache;
 		this.pronunciationNormalizer = pronunciationNormalizer;
-		this.localVoiceBridgeProvider = localVoiceBridgeProvider;
 		this.piperHttpVoiceProvider = piperHttpVoiceProvider;
 		this.gptSovitsVoiceProvider = gptSovitsVoiceProvider;
 		this.openAiCompatibleVoiceProvider = openAiCompatibleVoiceProvider;
@@ -95,7 +90,7 @@ public class TextToSpeechService
 
 		VoiceProviderType type = config != null && config.voiceProvider() != null
 			? config.voiceProvider()
-			: VoiceProviderType.LOCAL_VOICE_BRIDGE;
+			: VoiceProviderType.ELEVENLABS_OPTIONAL;
 
 		if (type == VoiceProviderType.SUBTITLES_ONLY)
 		{
@@ -166,10 +161,8 @@ public class TextToSpeechService
 			case OPENAI_COMPATIBLE:
 				return openAiCompatibleVoiceProvider;
 			case ELEVENLABS_OPTIONAL:
-				return elevenLabsVoiceProvider;
-			case LOCAL_VOICE_BRIDGE:
 			default:
-				return localVoiceBridgeProvider;
+				return elevenLabsVoiceProvider;
 		}
 	}
 

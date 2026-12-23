@@ -4,10 +4,10 @@ import com.ck8.voicetranslator.VoiceTranslatorConfig;
 import com.ck8.voicetranslator.model.VoiceArchetype;
 import com.ck8.voicetranslator.model.VoiceProfile;
 import com.ck8.voicetranslator.model.VoiceProviderType;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import okhttp3.MediaType;
@@ -19,21 +19,20 @@ import okhttp3.ResponseBody;
 
 /**
  * OpenAI-compatible /v1/audio/speech WAV provider.
- * Works with free local engines (Kokoro-FastAPI, OpenedAI-Speech, Speaches) or hosted services
- * with an optional user-supplied API key.
+ * Works with hosted or self-hosted OpenAI-compatible TTS APIs with an optional user-supplied API key.
  */
 @Singleton
 public class OpenAiCompatibleVoiceProvider implements VoiceProvider
 {
 	private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
 
-	private final OkHttpClient okHttpClient;
+	private final VoiceHttpClient httpClient;
 	private final Gson gson;
 
 	@Inject
-	public OpenAiCompatibleVoiceProvider(OkHttpClient okHttpClient, Gson gson)
+	public OpenAiCompatibleVoiceProvider(VoiceHttpClient httpClient, Gson gson)
 	{
-		this.okHttpClient = okHttpClient;
+		this.httpClient = httpClient;
 		this.gson = gson;
 	}
 
@@ -82,9 +81,7 @@ public class OpenAiCompatibleVoiceProvider implements VoiceProvider
 		}
 
 		int timeoutSec = Math.max(20, config != null ? config.networkTimeoutSeconds() : 20);
-		OkHttpClient client = okHttpClient.newBuilder()
-			.callTimeout(timeoutSec, TimeUnit.SECONDS)
-			.build();
+		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request.Builder req = new Request.Builder()
 			.url(url)

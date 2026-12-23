@@ -11,6 +11,7 @@ import com.ck8.voicetranslator.model.VoiceProfile;
 import com.google.gson.Gson;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import net.runelite.client.util.Filepath;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
@@ -21,9 +22,10 @@ public class CacheAndAudioQueueTest
 	public void testTranslationCachePersistenceAndEviction() throws Exception
 	{
 		Path tempDir = Files.createTempDirectory("osrs-vt-trans-cache");
+		Filepath tempFilepath = Filepath.Unchecked.getRooted(tempDir);
 		Gson gson = new Gson();
 		TranslationCache cache = new TranslationCache(gson);
-		cache.configure(tempDir, 100);
+		cache.configure(tempFilepath, 100);
 
 		cache.put(SupportedLanguage.PT_BR, "Hello adventurer!", "Olá aventureiro!");
 		cache.flushToDisk();
@@ -31,7 +33,7 @@ public class CacheAndAudioQueueTest
 
 		// Reload in fresh instance
 		TranslationCache reloaded = new TranslationCache(gson);
-		reloaded.configure(tempDir, 100);
+		reloaded.configure(tempFilepath, 100);
 		assertEquals("Olá aventureiro!", reloaded.get(SupportedLanguage.PT_BR, "Hello adventurer!"));
 
 		// Enforce bounded max entries
@@ -48,11 +50,12 @@ public class CacheAndAudioQueueTest
 	public void testAudioCacheWriteReadAndClear() throws Exception
 	{
 		Path tempDir = Files.createTempDirectory("osrs-vt-audio-cache");
+		Filepath tempFilepath = Filepath.Unchecked.getRooted(tempDir);
 		AudioCache audioCache = new AudioCache();
-		audioCache.configure(tempDir, 5);
+		audioCache.configure(tempFilepath, 5);
 
 		VoiceProfile profile = new VoiceProfile("test", VoiceArchetype.NPC_MALE, SupportedLanguage.PT_BR, "v1", "male", 1.0f, 1.0f);
-		String key = AudioCache.buildKey("local-voice-bridge", profile, "Saudações!");
+		String key = AudioCache.buildKey("elevenlabs", profile, "Saudações!");
 		byte[] dummyWav = AudioPlaybackManager.wrapPcmAsWav(new byte[400], 22050, 16, 1);
 
 		audioCache.put(key, dummyWav);

@@ -2,10 +2,10 @@ package com.ck8.voicetranslator.translation;
 
 import com.ck8.voicetranslator.VoiceTranslatorConfig;
 import com.ck8.voicetranslator.i18n.SupportedLanguage;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import okhttp3.HttpUrl;
@@ -17,26 +17,26 @@ import okhttp3.ResponseBody;
 /**
  * Official MyMemory Public REST Translation API provider (https://api.mymemory.translated.net/get).
  * Free tier: 5,000 chars/day anonymous or 50,000 chars/day with optional email parameter.
- * Uses RuneLite's injected OkHttpClient and Gson (strictly Plugin Hub compliant).
+ * Uses RuneLite's injected OkHttpClient (via VoiceHttpClient) and Gson (strictly Plugin Hub compliant).
  */
 @Singleton
 public class MyMemoryTranslationProvider implements TranslationProvider
 {
 	private static final String DEFAULT_BASE_URL = "https://api.mymemory.translated.net/get";
 
-	private final OkHttpClient okHttpClient;
+	private final VoiceHttpClient httpClient;
 	private final Gson gson;
 	private final String baseUrl;
 
 	@Inject
-	public MyMemoryTranslationProvider(OkHttpClient okHttpClient, Gson gson)
+	public MyMemoryTranslationProvider(VoiceHttpClient httpClient, Gson gson)
 	{
-		this(okHttpClient, gson, DEFAULT_BASE_URL);
+		this(httpClient, gson, DEFAULT_BASE_URL);
 	}
 
-	public MyMemoryTranslationProvider(OkHttpClient okHttpClient, Gson gson, String baseUrl)
+	public MyMemoryTranslationProvider(VoiceHttpClient httpClient, Gson gson, String baseUrl)
 	{
-		this.okHttpClient = okHttpClient;
+		this.httpClient = httpClient;
 		this.gson = gson;
 		this.baseUrl = baseUrl != null ? baseUrl : DEFAULT_BASE_URL;
 	}
@@ -125,13 +125,10 @@ public class MyMemoryTranslationProvider implements TranslationProvider
 		}
 
 		int timeoutSec = config != null ? Math.max(2, config.networkTimeoutSeconds()) : 8;
-		OkHttpClient client = okHttpClient.newBuilder()
-			.callTimeout(timeoutSec, TimeUnit.SECONDS)
-			.build();
+		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request request = new Request.Builder()
 			.url(urlBuilder.build())
-			.header("User-Agent", "OSRS-Voice-Translator-RuneLite/1.0")
 			.get()
 			.build();
 

@@ -180,7 +180,7 @@ public class AudioQueueManager
 
 	private void drainLoop()
 	{
-		while (running.get() && !Thread.currentThread().isInterrupted())
+		while (running.get())
 		{
 			try
 			{
@@ -213,7 +213,6 @@ public class AudioQueueManager
 			}
 			catch (InterruptedException ie)
 			{
-				Thread.currentThread().interrupt();
 				break;
 			}
 		}

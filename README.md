@@ -66,12 +66,10 @@ Switch languages anytime with **one click** on the flag bar at the top of the pl
 
 ## Choosing Your Voices
 
-Voice Helper supports both **free local voices** and **AI video game voices** — choose what fits you best in the **Settings** tab:
+Voice Helper connects directly to standard Text-to-Speech HTTP services — choose what fits you best in the **Settings** tab:
 
-- **Free Offline Neural Voices (Kokoro-82M):** Natural, expressive AI character voices with zero monthly cost and no character limits. Download the companion voice bridge from this repository and keep it running while you play.
-- **Free Built-In System Voices:** Uses the voices already included in Windows, macOS, or Linux with zero extra downloads via the companion voice bridge.
 - **ElevenLabs Video Game Voices (Optional):** Bring your own free or paid ElevenLabs API key to unlock studio-quality RPG voices (with 7 distinct character voices built in, plus support for any custom voice ID from the [ElevenLabs Video Game Voice Library](https://elevenlabs.io/voice-library/voices-for-video-games)). Every line is cached locally so repeated lines never use extra credits.
-- **Additional Local Voice Servers:** Built-in support for **Piper**, **GPT-SoVITS**, **OmniVoice**, **CosyVoice 3**, **IndexTTS 2.5**, **Supertonic 3**, **MOSS-TTS**, and **KittenTTS**.
+- **OpenAI-Compatible & Self-Hosted TTS Services:** Connect directly to any OpenAI-compatible `/v1/audio/speech` endpoint or standard HTTP TTS server (**Piper**, **GPT-SoVITS**, **OmniVoice**, **CosyVoice 3**, **IndexTTS 2.5**, **Supertonic 3**, **MOSS-TTS**, and **KittenTTS**).
 - **Subtitles Only:** Prefer reading without audio? Turn off dubbing or select **Subtitles Only** anytime.
 
 ---
@@ -132,7 +130,7 @@ Check **Quest Mode** at the top of the panel whenever you want a focused RPG sto
 - **Do newly released quests work automatically?**  
   Yes! Voice Helper detects dialogues dynamically, so brand-new quests, miniquests, and bosses work right away without needing an update.
 - **Text is translating, why don't I hear voice audio?**  
-  Make sure your chosen voice bridge is running (or your ElevenLabs API key is set in plugin settings), **Enable Auto Dubbing** is checked, and **Volume** is above 0%.
+  Make sure your chosen TTS service is configured in plugin settings (for example, your ElevenLabs API key or TTS server URL), **Enable Auto Dubbing** is checked, and **Volume** is above 0%.
 - **How do I stop street NPCs from talking over my conversations?**  
   Keep **Ignore ambient NPC chatter** and **No overhead during dialogue** checked in the **Settings** tab (both are enabled by default).
 

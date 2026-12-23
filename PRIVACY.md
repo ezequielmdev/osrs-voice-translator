@@ -30,7 +30,7 @@ Depending on the provider you choose in **Settings**:
 | **LibreTranslate (localhost)** | `http://127.0.0.1:5000/translate` | 100% Local |
 | **MyMemory (Default Free API)** | `https://api.mymemory.translated.net/get` (only dialogue text + language pair) | External HTTPS |
 | **DeepL API (Optional User Key)** | `https://api-free.deepl.com/v2/translate` (user's own key) | External HTTPS |
-| **Local OS Voice Bridge (Default TTS)** | `http://127.0.0.1:5055/tts` | 100% Local |
+| **Piper HTTP / Self-Hosted TTS** | User-configured URL (e.g. `http://127.0.0.1:5002/`) | User-Controlled |
 | **Piper HTTP / Local OpenAI-Compatible** | `http://127.0.0.1:...` | 100% Local |
 | **ElevenLabs / Hosted OpenAI TTS (Optional)** | Configured provider endpoint (user's own key) | External HTTPS |
 

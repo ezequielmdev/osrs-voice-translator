@@ -10,9 +10,6 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -22,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.client.util.Filepath;
 
 /**
  * Manages character voice archetypes, per-language voice defaults, and custom per-NPC voice overrides.
@@ -38,7 +36,7 @@ public class VoiceProfileManager
 	private final Gson gson;
 	private final Map<String, NpcVoiceOverride> customNpcOverrides = new ConcurrentHashMap<>();
 	private final Map<SupportedLanguage, Map<VoiceArchetype, String>> perLanguageDefaultVoices = new EnumMap<>(SupportedLanguage.class);
-	private Path storageFile;
+	private Filepath storageFile;
 
 	@Inject
 	public VoiceProfileManager(Gson gson)
@@ -64,23 +62,23 @@ public class VoiceProfileManager
 		}
 	}
 
-	public void setStorageDirectory(Path directory)
+	public void setStorageDirectory(Filepath directory)
 	{
 		if (directory == null)
 		{
 			return;
 		}
-		this.storageFile = directory.resolve("npc-voice-overrides.json");
+		this.storageFile = directory.join("npc-voice-overrides.json");
 		loadOverrides();
 	}
 
 	public void loadOverrides()
 	{
-		if (storageFile == null || !Files.exists(storageFile))
+		if (storageFile == null || !storageFile.exists())
 		{
 			return;
 		}
-		try (Reader reader = Files.newBufferedReader(storageFile, StandardCharsets.UTF_8))
+		try (Reader reader = storageFile.openBufferedReader())
 		{
 			Map<String, NpcVoiceOverride> loaded = gson.fromJson(reader, MAP_TYPE);
 			if (loaded != null)
@@ -103,8 +101,12 @@ public class VoiceProfileManager
 		}
 		try
 		{
-			Files.createDirectories(storageFile.getParent());
-			try (Writer writer = Files.newBufferedWriter(storageFile, StandardCharsets.UTF_8))
+			Filepath parent = storageFile.getParent();
+			if (parent != null)
+			{
+				parent.createDirectories();
+			}
+			try (Writer writer = storageFile.openBufferedWriter())
 			{
 				gson.toJson(new LinkedHashMap<>(customNpcOverrides), MAP_TYPE, writer);
 			}

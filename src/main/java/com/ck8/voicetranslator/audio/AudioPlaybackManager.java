@@ -254,7 +254,6 @@ public class AudioPlaybackManager
 				}
 				catch (InterruptedException ie)
 				{
-					Thread.currentThread().interrupt();
 					return false;
 				}
 			}

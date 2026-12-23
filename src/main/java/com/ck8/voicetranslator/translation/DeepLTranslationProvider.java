@@ -2,11 +2,11 @@ package com.ck8.voicetranslator.translation;
 
 import com.ck8.voicetranslator.VoiceTranslatorConfig;
 import com.ck8.voicetranslator.i18n.SupportedLanguage;
+import com.ck8.voicetranslator.net.VoiceHttpClient;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import okhttp3.MediaType;
@@ -27,19 +27,19 @@ public class DeepLTranslationProvider implements TranslationProvider
 	private static final String FREE_ENDPOINT = "https://api-free.deepl.com/v2/translate";
 	private static final String PRO_ENDPOINT = "https://api.deepl.com/v2/translate";
 
-	private final OkHttpClient okHttpClient;
+	private final VoiceHttpClient httpClient;
 	private final Gson gson;
 	private final String overrideEndpoint;
 
 	@Inject
-	public DeepLTranslationProvider(OkHttpClient okHttpClient, Gson gson)
+	public DeepLTranslationProvider(VoiceHttpClient httpClient, Gson gson)
 	{
-		this(okHttpClient, gson, null);
+		this(httpClient, gson, null);
 	}
 
-	public DeepLTranslationProvider(OkHttpClient okHttpClient, Gson gson, String overrideEndpoint)
+	public DeepLTranslationProvider(VoiceHttpClient httpClient, Gson gson, String overrideEndpoint)
 	{
-		this.okHttpClient = okHttpClient;
+		this.httpClient = httpClient;
 		this.gson = gson;
 		this.overrideEndpoint = overrideEndpoint;
 	}
@@ -81,9 +81,7 @@ public class DeepLTranslationProvider implements TranslationProvider
 		payload.addProperty("target_lang", targetLang.getDeeplCode());
 
 		int timeoutSec = Math.max(2, config.networkTimeoutSeconds());
-		OkHttpClient client = okHttpClient.newBuilder()
-			.callTimeout(timeoutSec, TimeUnit.SECONDS)
-			.build();
+		OkHttpClient client = httpClient.withTimeout(timeoutSec);
 
 		Request request = new Request.Builder()
 			.url(endpoint)
