@@ -117,18 +117,21 @@ public class OpenAiCompatibleVoiceProvider implements VoiceProvider
 	{
 		if (config == null)
 		{
-			return "http://127.0.0.1:8000/v1/audio/speech";
+			return VoiceProviderType.OPENAI_COMPATIBLE.getDefaultEndpoint();
 		}
 		VoiceProviderType type = config.voiceProvider();
 		if (type == VoiceProviderType.OPENAI_COMPATIBLE)
 		{
-			return config.openAiCompatibleTtsUrl() != null ? config.openAiCompatibleTtsUrl().trim() : type.getDefaultEndpoint();
+			String custom = config.openAiCompatibleTtsUrl() != null ? config.openAiCompatibleTtsUrl().trim() : "";
+			return !custom.isEmpty() ? custom : type.getDefaultEndpoint();
 		}
 		if (type != null && type.usesOpenAiSpeechProtocol())
 		{
 			String custom = config.openAiCompatibleTtsUrl() != null ? config.openAiCompatibleTtsUrl().trim() : "";
 			// Use preset engine endpoint unless the user explicitly customized a non-default URL
-			if (!custom.isEmpty() && !"http://127.0.0.1:8000/v1/audio/speech".equals(custom))
+			if (!custom.isEmpty()
+				&& !VoiceProviderType.OPENAI_COMPATIBLE.getDefaultEndpoint().equals(custom)
+				&& !"http://127.0.0.1:8000/v1/audio/speech".equals(custom))
 			{
 				return custom;
 			}

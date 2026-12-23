@@ -90,7 +90,7 @@ public class TextToSpeechService
 
 		VoiceProviderType type = config != null && config.voiceProvider() != null
 			? config.voiceProvider()
-			: VoiceProviderType.ELEVENLABS_OPTIONAL;
+			: VoiceProviderType.OPENAI_COMPATIBLE;
 
 		if (type == VoiceProviderType.SUBTITLES_ONLY)
 		{

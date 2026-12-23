@@ -361,13 +361,13 @@ public interface VoiceTranslatorConfig extends Config
 	@ConfigItem(
 		keyName = "voiceProvider",
 		name = "Text-to-Speech engine",
-		description = "Choose ElevenLabs, OpenAI-Compatible, Piper HTTP, OmniVoice, CosyVoice 3, IndexTTS 2.5, GPT-SoVITS, Supertonic 3, MOSS-TTS, KittenTTS, or Subtitles Only",
+		description = "Choose Voice Helper Cloud TTS (Free), ElevenLabs, Piper HTTP, OmniVoice, CosyVoice 3, IndexTTS 2.5, GPT-SoVITS, Supertonic 3, MOSS-TTS, KittenTTS, or Subtitles Only",
 		section = ttsSection,
 		position = 0
 	)
 	default VoiceProviderType voiceProvider()
 	{
-		return VoiceProviderType.ELEVENLABS_OPTIONAL;
+		return VoiceProviderType.OPENAI_COMPATIBLE;
 	}
 
 	@ConfigItem(
@@ -379,19 +379,19 @@ public interface VoiceTranslatorConfig extends Config
 	)
 	default String piperHttpUrl()
 	{
-		return "http://127.0.0.1:5002/";
+		return "http://127.0.0.1:5002/synthesize";
 	}
 
 	@ConfigItem(
 		keyName = "openAiCompatibleTtsUrl",
-		name = "OpenAI-compatible / Neural TTS URL",
-		description = "Endpoint for OpenAI /v1/audio/speech or compatible HTTP TTS servers (OmniVoice, CosyVoice 3, IndexTTS 2.5, Supertonic 3, MOSS-TTS, KittenTTS)",
+		name = "Cloud / OpenAI-compatible TTS URL",
+		description = "Default free Voice Helper TTS endpoint (https://voice-helper-tts.onrender.com/v1/audio/speech) or any custom OpenAI-compatible /v1/audio/speech URL",
 		section = ttsSection,
 		position = 2
 	)
 	default String openAiCompatibleTtsUrl()
 	{
-		return "http://127.0.0.1:8000/v1/audio/speech";
+		return "https://voice-helper-tts.onrender.com/v1/audio/speech";
 	}
 
 	@ConfigItem(

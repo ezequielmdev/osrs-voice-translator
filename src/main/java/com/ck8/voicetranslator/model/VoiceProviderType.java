@@ -6,9 +6,9 @@ package com.ck8.voicetranslator.model;
  */
 public enum VoiceProviderType
 {
+	OPENAI_COMPATIBLE("Voice Helper Cloud TTS (Free / OpenAI-Compatible)", "https://voice-helper-tts.onrender.com/v1/audio/speech", "tts-1"),
 	ELEVENLABS_OPTIONAL("ElevenLabs API (Video Game AI Voices)", "https://api.elevenlabs.io/v1/text-to-speech/", "eleven_multilingual_v2"),
-	OPENAI_COMPATIBLE("OpenAI-Compatible TTS (Custom URL)", "http://127.0.0.1:8000/v1/audio/speech", "tts-1"),
-	PIPER_HTTP("Piper TTS HTTP Server", "http://127.0.0.1:5002/", "piper"),
+	PIPER_HTTP("Piper TTS HTTP Server", "http://127.0.0.1:5002/synthesize", "piper"),
 	OMNIVOICE("OmniVoice (vLLM-Omni HTTP)", "http://127.0.0.1:8000/v1/audio/speech", "omnivoice"),
 	COSYVOICE_3("CosyVoice 3 (OpenAI-Compatible HTTP)", "http://127.0.0.1:50000/v1/audio/speech", "cosyvoice-3"),
 	INDEXTTS_2_5("IndexTTS 2.5 (OpenAI-Compatible HTTP)", "http://127.0.0.1:8001/v1/audio/speech", "indextts-2.5"),

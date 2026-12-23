@@ -66,10 +66,11 @@ Switch languages anytime with **one click** on the flag bar at the top of the pl
 
 ## Choosing Your Voices
 
-Voice Helper connects directly to standard Text-to-Speech HTTP services — choose what fits you best in the **Settings** tab:
+Voice Helper works **automatically out of the box** and lets you choose whichever voice option fits you best in the **Settings** tab:
 
-- **ElevenLabs Video Game Voices (Optional):** Bring your own free or paid ElevenLabs API key to unlock studio-quality RPG voices (with 7 distinct character voices built in, plus support for any custom voice ID from the [ElevenLabs Video Game Voice Library](https://elevenlabs.io/voice-library/voices-for-video-games)). Every line is cached locally so repeated lines never use extra credits.
-- **OpenAI-Compatible & Self-Hosted TTS Services:** Connect directly to any OpenAI-compatible `/v1/audio/speech` endpoint or standard HTTP TTS server (**Piper**, **GPT-SoVITS**, **OmniVoice**, **CosyVoice 3**, **IndexTTS 2.5**, **Supertonic 3**, **MOSS-TTS**, and **KittenTTS**).
+- **Voice Helper Cloud TTS (Default — Free, All 7 Languages):** Works immediately after installing the plugin with zero setup and no API key required. Every line is cached locally so repeated dialogues play instantaneously.
+- **ElevenLabs Video Game Voices (Optional):** Bring your own free or paid ElevenLabs API key to unlock studio-quality RPG voices (with 7 distinct character voices built in, plus support for any custom voice ID from the [ElevenLabs Video Game Voice Library](https://elevenlabs.io/voice-library/voices-for-video-games)).
+- **OpenAI-Compatible & Self-Hosted TTS Services:** Connect directly to any custom OpenAI-compatible `/v1/audio/speech` endpoint or HTTP TTS server (**Piper**, **GPT-SoVITS**, **OmniVoice**, **CosyVoice 3**, **IndexTTS 2.5**, **Supertonic 3**, **MOSS-TTS**, and **KittenTTS**).
 - **Subtitles Only:** Prefer reading without audio? Turn off dubbing or select **Subtitles Only** anytime.
 
 ---
